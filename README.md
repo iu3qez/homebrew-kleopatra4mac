@@ -6,20 +6,21 @@
 
 Kleopatra is KDE's certificate manager and graphical front end for GnuPG: create and manage OpenPGP and S/MIME keys, encrypt, decrypt, sign and verify files and text.
 
-This tap builds **Kleopatra 26.08.2** on **Qt 6** and **KDE Frameworks 6.31** from source, natively for your Mac's architecture (tested on Apple Silicon; Intel should work but is untested), and adds patches that make it look and behave like a Mac app.
+This tap builds **Kleopatra 26.08.3** on **Qt 6** and **KDE Frameworks 6.32** from source, natively for your Mac's architecture (tested on Apple Silicon; Intel should work but is untested), and adds patches that make it look and behave like a Mac app.
 
-> This is an updated fork of [algertc/homebrew-kleopatra4mac](https://github.com/algertc/homebrew-kleopatra4mac), which packaged Kleopatra 22.07 on Qt 5. All credit for the original port goes there.
+> This is an updated fork of [algertc/homebrew-kleopatra4mac](https://github.com/algertc/homebrew-kleopatra4mac), which packaged Kleopatra 22.07 on Qt 5. All credit for the original port goes there. The Qt 6 port and the macOS patches come from [giorgiobrullo/homebrew-kleopatra4mac](https://github.com/giorgiobrullo/homebrew-kleopatra4mac).
 
 ## Install
 
 ```sh
-brew tap giorgiobrullo/kleopatra4mac
-brew install kleopatra
+brew tap iu3qez/kleopatra4mac
+brew trust iu3qez/kleopatra4mac
+brew install iu3qez/kleopatra4mac/kleopatra
 ```
 
-The formula is also available from [giorgiobrullo/homebrew-tap](https://github.com/giorgiobrullo/homebrew-tap) as `giorgiobrullo/tap/kleopatra`.
+Recent Homebrew versions refuse to load formulae from third-party taps until you trust them, hence the `brew trust` step.
 
-The first install compiles Kleopatra together with the KDE libraries it needs that Homebrew does not ship, so it takes a while (around half an hour on a recent Mac).
+The first install compiles Kleopatra together with the KDE libraries it needs that Homebrew does not ship, so it takes a while (about 10 minutes on an M1 Max).
 
 If you had the old Qt 5 formula installed, remove it first with `brew uninstall kleopatra`. D-Bus is no longer needed, so `brew services start dbus` is not part of the setup any more.
 
@@ -52,6 +53,7 @@ The patches in [`patches/`](patches) only affect macOS builds and are applied on
 
 - [Kleopatra](https://apps.kde.org/kleopatra/) by the KDE and Gpg4win developers.
 - [kleopatra4mac](https://github.com/algertc/homebrew-kleopatra4mac) by algertc, the original Homebrew port this fork builds on.
+- [giorgiobrullo/homebrew-kleopatra4mac](https://github.com/giorgiobrullo/homebrew-kleopatra4mac) by Giorgio Brullo, the Qt 6 / KF6 port and the macOS integration patches.
 
 ## License
 
